@@ -137,6 +137,33 @@ export function renderWelcomePage(redirectUri: string): string {
       word-break: break-all;
       margin-bottom: 2rem;
       user-select: all;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .uri-text {
+      flex: 1;
+      word-break: break-all;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.25rem;
+      color: #4299e1;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s, background 0.15s;
+    }
+    .copy-btn:hover {
+      color: #2b6cb0;
+      background: #bee3f8;
+    }
+    .copy-btn.copied {
+      color: #38a169;
     }
     .steps {
       list-style: none;
@@ -186,7 +213,12 @@ export function renderWelcomePage(redirectUri: string): string {
     </p>
 
     <div class="section-label">Redirect URI — paste this into your OAuth app config</div>
-    <div class="uri-box">${escapeHtml(redirectUri)}</div>
+    <div class="uri-box">
+      <span class="uri-text">${escapeHtml(redirectUri)}</span>
+      <button class="copy-btn" id="copyBtn" title="Copy to clipboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      </button>
+    </div>
 
     <div class="section-label">How it works</div>
     <ol class="steps">
@@ -200,6 +232,22 @@ export function renderWelcomePage(redirectUri: string): string {
       Running locally &mdash; your credentials never leave this machine.
     </div>
   </div>
+  <script>
+    var REDIRECT_URI = ${JSON.stringify(redirectUri)};
+    var copyBtn = document.getElementById('copyBtn');
+    var iconCopy = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+    var iconCheck = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+    copyBtn.addEventListener('click', function() {
+      navigator.clipboard.writeText(REDIRECT_URI).then(function() {
+        copyBtn.classList.add('copied');
+        copyBtn.innerHTML = iconCheck;
+        setTimeout(function() {
+          copyBtn.classList.remove('copied');
+          copyBtn.innerHTML = iconCopy;
+        }, 2000);
+      });
+    });
+  </script>
 </body>
 </html>`;
 }
