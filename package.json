@@ -1,0 +1,17 @@
+{
+  "name": "oauth-redirect-catcher",
+  "version": "1.0.0",
+  "description": "Local HTTPS OAuth redirect catcher for CLI OAuth flows",
+  "scripts": {
+    "init": "ts-node src/init.ts",
+    "start": "ts-node src/start.ts"
+  },
+  "dependencies": {
+    "unique-names-generator": "^4.7.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0",
+    "@types/node": "^20.0.0"
+  }
+}
